@@ -10,6 +10,11 @@ services:
     #
     # user: vscode
 
+    # rootless Podman ではホストの UID 1000 がコンテナ内の root に対応するため、
+    # node (1000) からバインドマウントに書き込めない。keep-id でホストの UID/GID を
+    # コンテナ内の node (1000) にそのまま対応させる。
+    userns_mode: "keep-id:uid=1000,gid=1000"
+
     # Uncomment if you want to override the service's Dockerfile to one in the .devcontainer 
     # folder. Note that the path of the Dockerfile and context is relative to the *primary* 
     # docker-compose.yml file (the first in the devcontainer.json "dockerComposeFile"
