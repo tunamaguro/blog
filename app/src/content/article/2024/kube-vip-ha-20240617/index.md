@@ -41,7 +41,7 @@ Ubuntu24.04をベースイメージにしてVMを作成します。私の環境�
 | Processors | 2     |
 | Hard Disk  | 8GB   |
 
-![Proxmoxのスペック](src/assets/images/kube-vip-ha-20240617/base-image-spec.png)
+![Proxmoxのスペック](../../../../assets/images/kube-vip-ha-20240617/base-image-spec.png)
 
 ### コンテナランタイムのインストール
 
@@ -418,13 +418,13 @@ kube-vip3   Ready    control-plane   43s     v1.30.2
 
 コントロールプレーンが3台存在し、動作していることがわかります。ここで試しに3VMの内1つ、`kube-vip1`をシャットダウンさせても動作することができるか確認してみます
 
-![3台のVMが起動している](src/assets/images/kube-vip-ha-20240617/final-ha-vms.png)
+![3台のVMが起動している](../../../../assets/images/kube-vip-ha-20240617/final-ha-vms.png)
 
 `kube-vip1`をProxmoxのUIからシャットダウンします
 
-![VMをシャットダウン](src/assets/images/kube-vip-ha-20240617/shutdown-kube-vip1.png)
+![VMをシャットダウン](../../../../assets/images/kube-vip-ha-20240617/shutdown-kube-vip1.png)
 
-![kube-vip1がシャットダウンしている](src/assets/images/kube-vip-ha-20240617/shutdown-vm1.png)
+![kube-vip1がシャットダウンしている](../../../../assets/images/kube-vip-ha-20240617/shutdown-vm1.png)
 
 `kube-vip2`もしくは`kube-vip3`に入り、`kubectl`が現在も使用できることを確認します
 

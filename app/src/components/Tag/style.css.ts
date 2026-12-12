@@ -1,4 +1,4 @@
-import { colors } from "src/styles/theme.css.ts";
+import { colors } from "../../styles/theme.css";
 
 import { style } from "@vanilla-extract/css";
 export const tag = style({

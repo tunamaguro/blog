@@ -27,21 +27,21 @@ https://developer.hashicorp.com/vault/docs/configuration/seal
 
 適当なプロジェクトを作成した後、[GCP での unseal](https://developer.hashicorp.com/vault/tutorials/auto-unseal/autounseal-gcp-kms)チュートリアルを参考に
 サービスアカウントを作成します。今回は次の権限を与えて作成しました。  
-![サービスアカウントのロール](src/assets/images/vault-auto-unseal-and-join/sa-role.png)
+![サービスアカウントのロール](../../../../assets/images/vault-auto-unseal-and-join/sa-role.png)
 
 このサービスアカウントを利用するための鍵を`credentials.json`という名前でダウンロードしておきます
 
-![サービスアカウント鍵のダウンロード](src/assets/images/vault-auto-unseal-and-join/credential.png)
+![サービスアカウント鍵のダウンロード](../../../../assets/images/vault-auto-unseal-and-join/credential.png)
 
 次にキーリングを作成します。GCP を全然触ったことがないのでよくわかっていませんが、暗号化に利用する鍵をまとめて管理するための何かだと思っています。
 リージョンについてもここを変えると何が変わるのか分かっていませんが、チュートリアル見た感じ global で作られている風だったので揃えました
 
 https://github.com/hashicorp/vault-guides/blob/87f2fe347b581ad46e2e0a4b8a540f227cecb4f5/operations/gcp-kms-unseal/variables.tf#L31-L33
 
-![キーリング作成](src/assets/images/vault-auto-unseal-and-join/keyring.png)
+![キーリング作成](../../../../assets/images/vault-auto-unseal-and-join/keyring.png)
 
 その後鍵を作成します
-![鍵作成](src/assets/images/vault-auto-unseal-and-join/unseal-key.png)
+![鍵作成](../../../../assets/images/vault-auto-unseal-and-join/unseal-key.png)
 
 ここまでで GCP での作業は終了して、kubernetes での作業に移ります。先ほどダウンロードした`credentials.json`を Secret として作成します
 
@@ -112,7 +112,7 @@ server:
 
 これを`argocd sync`するとポッドが作成はされますが Ready にはまだなりません。チュートリアルにも記載がありましたが、はじめの`operator init`だけは手動で行う必要があるようです
 
-![ArgoCD上での表示](src/assets/images/vault-auto-unseal-and-join/argocd-vault-sync-unseal-before-init.png)
+![ArgoCD上での表示](../../../../assets/images/vault-auto-unseal-and-join/argocd-vault-sync-unseal-before-init.png)
 
 ```bash
 kubectl get pod -n vault
@@ -214,7 +214,7 @@ raft.enabled を true にしないとうまく動かなかったので注意。c
 
 これをデプロイすると下のようになります。意図通り 3 個ポッドがあり HA 用の設定になっているようです
 
-![ArgoCD上での表示](src/assets/images/vault-auto-unseal-and-join/argocd-vault-sync-auto-join.png)
+![ArgoCD上での表示](../../../../assets/images/vault-auto-unseal-and-join/argocd-vault-sync-auto-join.png)
 
 例によって初期化はまだされていないので、`vault operator init`します
 
@@ -304,7 +304,7 @@ Raft Applied Index       64
 
 どのポッドも初期化が完了し vault クラスターが動き始めました
 
-![初期化後のArgoCD](src/assets/images/vault-auto-unseal-and-join/argocd-vault-sync-after-init.png)
+![初期化後のArgoCD](../../../../assets/images/vault-auto-unseal-and-join/argocd-vault-sync-after-init.png)
 
 一応 CLI 上でも確認しておきます
 
@@ -328,7 +328,7 @@ Deleted nodes: ["vault-test-control-plane" "vault-test-worker" "vault-test-worke
 Deleted clusters: ["vault-test"]
 ```
 
-![GCPリソースの削除](src/assets/images/vault-auto-unseal-and-join/delete-gcp-project.png)
+![GCPリソースの削除](../../../../assets/images/vault-auto-unseal-and-join/delete-gcp-project.png)
 
 ## 後書き
 

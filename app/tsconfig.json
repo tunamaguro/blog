@@ -1,9 +1,6 @@
 {
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
-    "baseUrl": ".",
-    // 記事の画像を "src/assets/..." の形で参照しており、baseUrl を外すと解決できなくなるため残している
-    "ignoreDeprecations": "6.0",
     "paths": {
       "@/*": ["./src/*"],
       "@images/*": ["./src/assets/*"]

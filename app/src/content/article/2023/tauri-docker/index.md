@@ -260,7 +260,7 @@ npm run tauri dev
 ```
 
 下のような画面が表示されれば成功です!  
-![welcome Tauri](src/assets/images/tauri-docker/welcome-tauri.png)
+![welcome Tauri](../../../../assets/images/tauri-docker/welcome-tauri.png)
 
 ## まとめ
 
