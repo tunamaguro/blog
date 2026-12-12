@@ -66,12 +66,15 @@ npub1ud0dkkvpx7l673lw43y9j59zffjvh7z0v3kllvew3llsus4c760svutq67
 ## 実装について
 
 WGSLの学習が目的だったため楕円曲線暗号の部分の初期バージョンは手動で実装を行いました。それ以外のCLIやWeb向けの実装はClaude Codeが主に実装しました。
-このときは素朴な実装だったため、RTX4080で6M key/sec程度だったと思います。その後プロファイリングしながら最適化を行い、25G key/secくらい出るようになりました。
-これくらいの速度だと`npubtunamagur0...`という10文字のプレフィックスを15時間程度で見つけられる計算です。
+このときは素朴な実装だったため、RTX4080で6.6M key/sec程度でした。その後プロファイリングしながら最適化を行い、25G key/secほど出るようになりました。
+これくらいの速度だと`npubtunamagur0...`という10文字のプレフィックスを12時間程度で見つけられる計算です。
 
-主な最適化ポイントとしては計算方法の工夫があります。素朴な実装では公開鍵を求めるために多くの加算乗算が必要でしたが、
-計算方法を工夫することでこれらの回数を大幅に削減できています。これらの詳細については[参考資料](#参考)もしくは[PR](https://github.com/tunamaguro/vanity-mining-webgpu/pulls?q=is%3Apr+state%3Amerged)をご覧ください。
-その他、計算順序の調整、アクセス順の調整などハード向けの最適化も行っています。
+
+同じGPUで約4000倍も変わった理由のうち大きいのは、鍵1つを調べるための計算を減らしたことです。
+初期の実装では公開鍵を1つ調べる際、有限体の逆元を何度も計算していました。これは乗算500回程度の重い処理でボトルネックとなっておりこれの低減を主に行いました。
+効果がもっとも大きかったのは、逆元をまとめて計算する工夫です。各スレッドは点Pから$$P+G、P+2G…$$と続けて点を作るので、必要な逆元も複数個そろいます。
+そこで複数の逆元をまとめて計算し高速化するテクニックを採用しました([参考](https://zenn.dev/herumi/articles/multi-inverse-of-ff))。
+これによって速度が6.63 -> 139.2M key/secと約21倍になりました。それ以外の詳しい最適化については[PR](https://github.com/tunamaguro/vanity-mining-webgpu/pulls?q=is%3Apr+state%3Aclosed)や[参考資料](#参考)をご覧ください。
 
 最適化の過程では、Claude Codeが非常に役立ちました。最適化は「計測」「改善」「効果の測定」というサイクルを繰り返す形で進めましたが、計測周りはどうしても手間がかかります。
 今回は計測結果とコードを読んで思いついた改善案をひたすらClaude Codeが検証し、効果のあるものを選別してくれました。方法検討を自分が行い、寝て起きたら検証が終わっているという形で非常に良い体験だったと思います。
@@ -84,18 +87,20 @@ WGSLの学習が目的だったため楕円曲線暗号の部分の初期バー�
 
 <details>
 <summary>性能を引き出しきれていないことについての蛇足</summary>
+
 たとえば[nvidiaのPTXはi32 x i32 = i64の演算に対応している](https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#integer-arithmetic-instructions-mul)のですが[WGSLが32bit整数までしか存在しない](https://www.w3.org/TR/WGSL/#integer-types)ため、ソフトウェア的に実装しています。
 cudaだとこの辺まで詳しくプロファイルを取って最適化できるので、抽象化の辛さがあります。
 WebGPUに対応するハードを増やすために致し方ない感じはしますが、どうしても限界を求めたくなります
+
 </details>
 
 ## 参考
 
 計算周りの最適化について[herumi](https://x.com/herumi)氏の資料が非常に学びになりました。ありがとうございます
 
-- https://speakerdeck.com/herumi/batch-processing-algorithm-for-elliptic-curve-operations-and-its-avx-512-implementation
-- https://zenn.dev/herumi/articles/sd202203-ecc-1
-- https://zenn.dev/herumi/articles/bitint-01-cpp
-- https://zenn.dev/herumi/articles/finite-field-01-add
-- https://zenn.dev/herumi/articles/projective-coordinate
-- https://zenn.dev/herumi/articles/multi-inverse-of-ff
+- [Batch Processing Algorithm for Elliptic Curve Operations and Its AVX-512 Implementation](https://speakerdeck.com/herumi/batch-processing-algorithm-for-elliptic-curve-operations-and-its-avx-512-implementation)
+- [楕円曲線暗号のPythonによる実装その1（有限体とECDH鍵共有）](https://zenn.dev/herumi/articles/sd202203-ecc-1)
+- [多倍長整数の実装1（C/C++）](https://zenn.dev/herumi/articles/bitint-01-cpp)
+- [有限体の実装1（加算）](https://zenn.dev/herumi/articles/finite-field-01-add)
+- [楕円曲線暗号のための数学1（射影座標）](https://zenn.dev/herumi/articles/projective-coordinate)
+- [有限体の複数の元の逆数を一度に求める高速な方法](https://zenn.dev/herumi/articles/multi-inverse-of-ff)
