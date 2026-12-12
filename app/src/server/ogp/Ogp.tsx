@@ -10,6 +10,8 @@ export function Ogp({ title }: { title: string }) {
   return (
     <div
       style={{
+        // satori 0.64 以降は指定しないと width: 100% に padding が足され、画像からはみ出す
+        boxSizing: "border-box",
         display: "flex",
         width: "100%",
         height: "100%",
@@ -19,6 +21,7 @@ export function Ogp({ title }: { title: string }) {
     >
       <div
         style={{
+          boxSizing: "border-box",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
