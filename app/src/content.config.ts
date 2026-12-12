@@ -1,4 +1,5 @@
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 
 const categories = ["blog", "tech"] as const;
@@ -8,8 +9,8 @@ export const articleSchema = z
     draft: z.boolean().default(false),
     title: z.string(),
     category: z.enum(categories),
-    createdAt: z.string().date(),
-    updatedAt: z.string().date().optional(),
+    createdAt: z.iso.date(),
+    updatedAt: z.iso.date().optional(),
     emoji: z.string(),
     tags: z.array(z.string()).optional().default([]),
     description: z.string().optional(),

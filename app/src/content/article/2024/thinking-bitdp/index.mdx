@@ -19,7 +19,7 @@ https://atcoder.jp/contests/dp/tasks/dp_a
 
 これをグラフに直すと次のような形になり、この問題は要するにこのグラフの最短経路を求めろということになります
 
-![Frog1のグラフ](src/assets/images/thinking-bitdp/frog1-graph.png)
+![Frog1のグラフ](./frog1-graph.png)
 
 解答例は次のような感じです
 
@@ -43,7 +43,7 @@ fn main() {
 
 この遷移を図にすると次のようになります。縦がその柱に到達できる最小のコストです
 
-![遷移図](src/assets/images/thinking-bitdp/frog1-move-graph.png)
+![遷移図](./frog1-move-graph.png)
 
 ここでは状態を`i番目の柱まで使って到達できる最小のコスト`という1つ前の状態から確定できるものにしたことで問題を簡単に解くことができました。
 いわゆるナップサック問題も同様で、`i番目のアイテムまでかつ重さwで可能な最大の価値`を状態にすることで遷移を簡単にして解くことができます
@@ -59,7 +59,7 @@ fn main() {
 4 9
 ```
 
-![カードが3枚の場合の遷移](src/assets/images/thinking-bitdp/abc354-e-move-sample.png)
+![カードが3枚の場合の遷移](./abc354-e-move-sample.png)
 
 図を描くのが大変なので$N=3$にしましたが全体では$2^N$の状態があり、それが遷移していきます。この場合$S=\{0,1,2\}$の時Tが記録されているのでTakahashiが勝者であることがわかります。
 遷移はカードを取った後の状態での勝者が`Aoki`なら`Takahashi`、`Takahashi`なら`Aoki`というように遷移し、複数の遷移先がある場合 = カードの取り方がいくつかある場合は、`Takahashi`が勝てる状態に遷移することにします

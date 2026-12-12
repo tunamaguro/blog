@@ -1,7 +1,8 @@
 import type { APIContext } from "astro";
 import type { RSSFeedItem } from "@astrojs/rss";
 import rss from "@astrojs/rss";
-import { z, render } from "astro:content";
+import { render } from "astro:content";
+import { z } from "astro/zod";
 
 import { siteMeta } from "@/constants/siteMeta";
 import { getArticles } from "@/utils/getArticles";

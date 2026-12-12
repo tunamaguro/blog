@@ -9,7 +9,7 @@ tags:
 
 個人用Misskeyでドライブにファイルをアップロードした際に次のようなエラーが起きるようになりました。これを調査・エラーが起こらないように対策した記録です
 
-![アップロード失敗](src/assets/images/fix-misskey-drive-upload-fail/upload-fail.png)
+![アップロード失敗](./upload-fail.png)
 
 ## この記事が想定する読者
 
@@ -27,17 +27,17 @@ postgresqlのレプリケーションを非同期から同期で行われるよ�
 
 [ここで](/articles/20231107-お家kubernetesにMisskeyを立てる)書いたような設定でMisskeyをしばらく運用していました。ある時MisskeyのDBでレプリケーションを有効にした後、次のようなエラーが起きるようになりました
 
-![アップロード失敗](src/assets/images/fix-misskey-drive-upload-fail/upload-fail.png)
+![アップロード失敗](./upload-fail.png)
 
 このようにアップロード失敗と表示されていますが、実際には正しくアップロードされており、ページを更新することで表示されるようになります
 
-![ドライブには表示される](src/assets/images/fix-misskey-drive-upload-fail/uploaded-file.png)
+![ドライブには表示される](./uploaded-file.png)
 
 ## 原因
 
 misskeyやredisの再起動などを試しましたが、解決しなかったため2週間ほど放置していました。
 
-![アップロード時にエラーになることに気づく](src/assets/images/fix-misskey-drive-upload-fail/note-1.png)
+![アップロード時にエラーになることに気づく](./note-1.png)
 
 先日やる気が出たのでログを調査したところ次のようなエラーが出ていました
 
@@ -129,4 +129,4 @@ https://cloudnative-pg.io/documentation/1.22/replication/#synchronous-replicatio
 実はレプリケーションを有効にしたタイミングでMisskeyのバージョンを上げる作業も行っていたので、当初はこのバージョンアップが原因だと思い、むだな時間を使ってしまいました。
 蓋を開けてみれば簡単でしたね...
 
-![完全に理解した](src/assets/images/fix-misskey-drive-upload-fail/note-2.png)
+![完全に理解した](./note-2.png)

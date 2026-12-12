@@ -224,12 +224,12 @@ https://atcoder.jp/contests/abc386/tasks/abc386_d
 
 そこで塗られているマスをX,Yの順にソートすることで、Yの最小値のみを管理すれば良いようになります。ソート後の並び順は次のようになります
 
-![ソート後の並び順](src/assets/images/abc386/d_sort.drawio.png)
+![ソート後の並び順](./d_sort.drawio.png)
 
 そのため、白で塗られたマスの最小のYを更新しながら、それより大きな黒マスが見つかった時点で条件を満たせなくなることがわかります。
 これはX,Yの順にソートされているため、Yが大きいマスが持つ黒を配置できないエリアが、Yが小さいマスの持つエリアに包含されているためです
 
-![包含されている](src/assets/images/abc386/d_conflict.drawio.png)
+![包含されている](./d_conflict.drawio.png)
 
 最終的な解くプログラムは次のようになります
 
@@ -348,7 +348,7 @@ https://atcoder.jp/contests/abc386/tasks/abc386_f
 そこで$K$が20以下であることに着目し、文字列の長さの差が$K$より大きいものを無視することで、この問題を時間内に処理できます。
 イメージとしては次のようにずらしながら処理していく感じです。灰色部分は満たさないことが明白なので処理しません
 
-![処理イメージ](src/assets/images/abc386/f_process.drawio.png)
+![処理イメージ](./f_process.drawio.png)
 
 最終的な実装は次のようになります。Rosetta Codeの実装と`i`,`j`の振り方が違うことに注意してください
 

@@ -20,30 +20,30 @@ https://developers.cloudflare.com/zaraz/get-started/add-tool/
 
 有効化自体は非常に簡単に行うことができました。Cloudflareコンソールを開き、左のサイドバーから「Zaraz」->「Tools Configuration」へ移動します
 
-![Zaraz console view](src/assets/images/use-cloudflare-zaraz-for-google-analytics/zaraz-console.png)
+![Zaraz console view](./zaraz-console.png)
 
 Google Analytics 4をクリックするとセットアップ画面が表示されるので、「Continue」を押します
 
-![Zaraz GA4セットアップ画面](src/assets/images/use-cloudflare-zaraz-for-google-analytics/zaraz-ga4-setup-view-1.png)
+![Zaraz GA4セットアップ画面](./zaraz-ga4-setup-view-1.png)
 
 次に与える権限についての画面が出てきます。詳細を確認していないので分かっていないのですが、今回はデフォルトのまま進めたのでそのまま「Continue」を押します
 
 > このあたりの話なのかな~と思ってます(読んでない)  
 > https://developers.cloudflare.com/zaraz/advanced/load-custom-managed-component/#configure-a-managed-component-in-cloudflare
 
-![Zaraz GA4権限画面](src/assets/images/use-cloudflare-zaraz-for-google-analytics/zaraz-ga4-setup-view-2.png)
+![Zaraz GA4権限画面](./zaraz-ga4-setup-view-2.png)
 
 Tool Nameはお好きなものを、Measurement IDには自身のものを入力してください。
 
-![Zaraz GA4測定ID設定画面](src/assets/images/use-cloudflare-zaraz-for-google-analytics/zaraz-ga4-setup-view-3.png)
+![Zaraz GA4測定ID設定画面](./zaraz-ga4-setup-view-3.png)
 
 私は追加の設定としてオリジンのIPアドレスを提出させない設定を追加しました
 
-![Zaraz GA4 IPアドレスを提出しない](src/assets/images/use-cloudflare-zaraz-for-google-analytics/zaraz-ga4-setup-view-4.png)
+![Zaraz GA4 IPアドレスを提出しない](./zaraz-ga4-setup-view-4.png)
 
 もろもろの設定が完了したら、「Save」を押します。この時点でページを確認すると、Cloudflareが挿入したと思われるscriptタグが増えていました
 
-![Zarazが挿入したと思われるタグ](src/assets/images/use-cloudflare-zaraz-for-google-analytics/zaraz-ga4-script-tag.png)
+![Zarazが挿入したと思われるタグ](./zaraz-ga4-script-tag.png)
 
 > 該当部分のソースコード  
 > https://github.com/tunamaguro/blog/blob/cade0169846461b6025ec911a3b4d9865ddbab65/app/src/components/Seo/index.astro#L43-L57
@@ -156,16 +156,16 @@ Tool Nameはお好きなものを、Measurement IDには自身のものを入力
 
 この状態でアクセスしてみたところ次のようにCloudflareからもGoogle Analyticsからも問題なくアクセスを認識できているようです
 
-![Cloudflareでの記録](src/assets/images/use-cloudflare-zaraz-for-google-analytics/cloudflare-ga4-log.png)
+![Cloudflareでの記録](./cloudflare-ga4-log.png)
 
-![Google Analyticsでの記録](src/assets/images/use-cloudflare-zaraz-for-google-analytics/ga4-analytics-example.png)
+![Google Analyticsでの記録](./ga4-analytics-example.png)
 
 また、Google Analyticsのスクリプトを読み込まなくなっており若干ですがパフォーマンスの向上が期待できます
 
 - Zaraz前
-  ![Zaraz導入前](src/assets/images/use-cloudflare-zaraz-for-google-analytics/request-map-before-zaraz.png)
+  ![Zaraz導入前](./request-map-before-zaraz.png)
 - Zaraz後
-  ![Zaraz導入後](src/assets/images/use-cloudflare-zaraz-for-google-analytics/request-map-after-zaraz.png)
+  ![Zaraz導入後](./request-map-after-zaraz.png)
 
 ## 終わりに
 
