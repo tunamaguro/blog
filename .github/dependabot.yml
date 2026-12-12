@@ -4,6 +4,10 @@ updates:
     directory: /app
     schedule:
       interval: daily
+    # pnpm 11 以降は公開から 1 日未満のパッケージを拒否する (minimumReleaseAge) ため、
+    # 同じだけ待ってから更新 PR を作る
+    cooldown:
+      default-days: 1
     groups:
       minor-and-patch:
         patterns:
@@ -14,5 +18,4 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      # Check for updates to GitHub Actions every week
       interval: "daily"
