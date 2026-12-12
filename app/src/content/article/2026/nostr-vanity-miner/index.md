@@ -69,6 +69,10 @@ WGSLの学習が目的だったため楕円曲線暗号の部分の初期バー�
 このときは素朴な実装だったため、RTX4080で6M key/sec程度だったと思います。その後プロファイリングしながら最適化を行い、25G key/secくらい出るようになりました。
 これくらいの速度だと`npubtunamagur0...`という10文字のプレフィックスを15時間程度で見つけられる計算です。
 
+主な最適化ポイントとしては計算方法の工夫があります。素朴な実装では公開鍵を求めるために多くの加算乗算が必要でしたが、
+計算方法を工夫することでこれらの回数を大幅に削減できています。これらの詳細については[参考資料](#参考)もしくは[PR](https://github.com/tunamaguro/vanity-mining-webgpu/pulls?q=is%3Apr+state%3Amerged)をご覧ください。
+その他、計算順序の調整、アクセス順の調整などハード向けの最適化も行っています。
+
 最適化の過程では、Claude Codeが非常に役立ちました。最適化は「計測」「改善」「効果の測定」というサイクルを繰り返す形で進めましたが、計測周りはどうしても手間がかかります。
 今回は計測結果とコードを読んで思いついた改善案をひたすらClaude Codeが検証し、効果のあるものを選別してくれました。方法検討を自分が行い、寝て起きたら検証が終わっているという形で非常に良い体験だったと思います。
 途中からはClaude Codeに丸投げする形でも作業を続けてくれていたので、ハードにあった最適化というのがやりやすい時代になったのだと感じました
@@ -83,11 +87,15 @@ WGSLの学習が目的だったため楕円曲線暗号の部分の初期バー�
 たとえば[nvidiaのPTXはi32 x i32 = i64の演算に対応している](https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#integer-arithmetic-instructions-mul)のですが[WGSLが32bit整数までしか存在しない](https://www.w3.org/TR/WGSL/#integer-types)ため、ソフトウェア的に実装しています。
 cudaだとこの辺まで詳しくプロファイルを取って最適化できるので、抽象化の辛さがあります。
 WebGPUに対応するハードを増やすために致し方ない感じはしますが、どうしても限界を求めたくなります
-<details>
+</details>
 
 ## 参考
 
+計算周りの最適化について[herumi](https://x.com/herumi)氏の資料が非常に学びになりました。ありがとうございます
+
+- https://speakerdeck.com/herumi/batch-processing-algorithm-for-elliptic-curve-operations-and-its-avx-512-implementation
 - https://zenn.dev/herumi/articles/sd202203-ecc-1
 - https://zenn.dev/herumi/articles/bitint-01-cpp
 - https://zenn.dev/herumi/articles/finite-field-01-add
 - https://zenn.dev/herumi/articles/projective-coordinate
+- https://zenn.dev/herumi/articles/multi-inverse-of-ff
