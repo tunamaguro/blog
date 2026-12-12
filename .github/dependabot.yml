@@ -4,6 +4,8 @@ updates:
     directory: /app
     schedule:
       interval: daily
+    cooldown:
+      default-days: 2
     groups:
       minor-and-patch:
         patterns:
@@ -14,5 +16,4 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      # Check for updates to GitHub Actions every week
       interval: "daily"

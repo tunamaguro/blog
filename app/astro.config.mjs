@@ -4,10 +4,8 @@ import mdx from "@astrojs/mdx";
 
 import tailwindcss from "@tailwindcss/vite";
 
-// https://astro.build/config
 import react from "@astrojs/react";
 
-// https://astro.build/config
 import sitemap from "@astrojs/sitemap";
 
 import { excerpt } from "./src/plugins/excerpt";
@@ -15,10 +13,8 @@ import { headingAnchor } from "./src/plugins/headingAnchor";
 import { katexMath } from "./src/plugins/katex";
 import { minutesRead } from "./src/plugins/readingTime";
 
-// https://astro.build/config
 import robotsTxt from "astro-robots-txt";
 
-// https://astro.build/config
 import expressiveCode from "astro-expressive-code";
 
 // https://vanilla-extract.style/documentation/integrations/astro/
