@@ -64,7 +64,7 @@ Creating a new Next.js app in /workspaces/app.
 cd app && npm run dev
 ```
 
-![](../../../../assets/images/nextjs-vscode-debugger/npm-run-dev.png)
+![](./npm-run-dev.png)
 
 問題なさそうですね!
 
@@ -109,9 +109,9 @@ cd app && npm run dev
 
 `Python`でデバッグするように`Ctrl + Shift + D`でデバッグパネルを開いて`F5`でデバッガーを起動します。今回は`Next.js: debug server-side`を選んで起動させます。
 
-![](../../../../assets/images/nextjs-vscode-debugger/debugger-tab.png)
+![](./debugger-tab.png)
 
-![](../../../../assets/images/nextjs-vscode-debugger/debugger-not-working.png)
+![](./debugger-not-working.png)
 
 ダメみたいですね...
 
@@ -121,7 +121,7 @@ cd app && npm run dev
 コンソールの出力を見る限り出力を見る限り、コマンドの実行位置がおかしいのが原因に思えます。
 なので、いったん`.vscode/launch.json`を`/app`下に移動させそれで正しく動作するか確認します。
 
-![](../../../../assets/images/nextjs-vscode-debugger/debugger-worked-under-app.png)
+![](./debugger-worked-under-app.png)
 
 正しく起動しているようです。ここでは割愛しますが、サーバ側、クライアント側ともにブレークポイントが正常に起動していることを確認できました。
 
@@ -157,7 +157,7 @@ cd app && npm run dev
 
 上のようなファイルを作成し`File` -> `Open Workspace from File...`から先ほど作成したファイルを選択します。すると
 
-![](/images/nextjs-vscode-debugger/open-workspace.gif)
+![](./open-workspace.gif)
 
 デバッグパネルから`/app`下の`launch.json`を起動できます!!
 
@@ -182,7 +182,7 @@ export async function GET(request: Request) {
 
 `http://localhost:3000/api`にブラウザでアクセスすると予想通り`{ greet: "Hello!" }`と表示され、同時にサーバ側では`Hello Server!`が出力されています。
 
-![](../../../../assets/images/nextjs-vscode-debugger/access-api-by-browser.png)
+![](./access-api-by-browser.png)
 
 ```bash
 ---略--
@@ -193,7 +193,7 @@ Waiting for the debugger to disconnect...
 
 ここで 4 行目の`console.log("Hello Server!")`にブレークポイントを設定し、止まればいい感じですが...
 
-![](/images/nextjs-vscode-debugger/debugger-working-at-route.gif)
+![](./debugger-working-at-route.gif)
 
 しっかり止めてくれました!!
 
@@ -225,7 +225,7 @@ export default async function Home() {
 
 2 秒待つ関数`getCreatedAt`を作成しそれを埋め込んでいます。デフォルトが`ServerComponents`なので`getCreatedAt`はサーバー側で実行されるため、先ほどと同じように止まるはずです。
 
-![](/images/nextjs-vscode-debugger/debugger-server-components.gif)
+![](./debugger-server-components.gif)
 
 予想通りしっかり停止し、返されている値も問題なさそうです。
 
@@ -275,7 +275,7 @@ export default async function Home() {
 こちらは単純にクリックした回数を数えるだけのコンポーネントですが、`Server Components`は`useState`のようなフックを利用できないので`"use client"`宣言をしています。
 そのため、これはクライアント側でレンダリングされます。
 
-![](/images/nextjs-vscode-debugger/debugger-client-components.gif)
+![](./debugger-client-components.gif)
 
 クライアント側も問題なくデバッグできています。  
 現在の状態のコミットは[こちら](https://github.com/tunamaguro/nextjs-vscode-debugger-sample/commit/b2508a5db6d3cd54c94c98b3cedb3550e09a10d3)です。

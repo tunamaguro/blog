@@ -68,8 +68,8 @@ CephをProxmoxから利用できる状態となっていて、cephfsが有効に
 まずRookがPVを作成するpoolを作成する。このpoolという概念もよく分かっていないが、雰囲気からしてこのpoolがブロックデバイス的な何かを切り出す設定なのだと思う
 
 Web UIから`Ceph`->`Pools`を開いて`Create`を押し、Rookから利用するpoolを作成する。設定は好きなもので問題ないと思う
-![alt text](../../../../assets/images/use-proxmox-ceph-from-k8s/proxmox-ceph-sidebar.png)
-![alt text](../../../../assets/images/use-proxmox-ceph-from-k8s/webui-create-ceph-pool.png)
+![alt text](./proxmox-ceph-sidebar.png)
+![alt text](./webui-create-ceph-pool.png)
 
 もしくはProxmoxのホスト上でコマンドを実行する
 

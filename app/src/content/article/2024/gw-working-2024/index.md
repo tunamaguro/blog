@@ -81,7 +81,7 @@ impl Drop for ManagedWebpPicture {
 
 今季始まってすぐにスカブにアーマーを抜かれて死んでから、しばらく触れていなかったのですが4か月ぶりに復帰しました
 
-![Tarkovプロフィール](../../../../assets/images/gw-working-2024/tarkov-profile.png)
+![Tarkovプロフィール](./tarkov-profile.png)
 
 地獄のSetupを乗り越えたので、これからはあまり根を詰めずゆっくりやっていきたいです
 
