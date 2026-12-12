@@ -1,0 +1,93 @@
+---
+title: "WebGPUで動作するvanity minerを作った"
+createdAt: "2026-12-12"
+emoji: "⛏️"
+category: "tech"
+---
+
+> 実装はAIが90%程度行いましたが、この記事は100%人間が書いています
+
+## はじめに
+
+[Nostr](https://github.com/nostr-protocol/nostr)という分散型SNSのプロトコルをご存知でしょうか?
+このSNS(というよりプロトコル)は個人の識別に公開鍵と秘密鍵を利用しますが、このとき公開鍵の先頭部分に好きな文字の並びが来るような公開鍵を探すソフトウェア(vanity miner)があります。
+今回はWebGPUへの入門として、これを作ったので紹介します
+
+## できたもの
+
+- Web版: https://tunamaguro.github.io/vanity-mining-webgpu/
+- CLI版: https://github.com/tunamaguro/vanity-mining-webgpu/releases
+
+実装はWebGPUを用いて行ったため、WebでもCLIでも動きます。参考までに私の環境で試した結果を以下に載せます
+
+- Desktopの場合(RTX 4080)
+
+<details>
+<summary>クリックして展開</summary>
+<img src="/article/2026/nostr-vanity-miner/rtx4080-minier.gif" alt="RTX4080動作デモ" style="max-width:100%;max-height:600px;width:auto;height:auto;" loading="lazy">
+</details>
+
+- スマートフォンの場合(Adreno 619L)
+
+<details>
+<summary>クリックして展開</summary>
+<p>5分ほどかかります。</p>
+<video controls playsinline preload="none" style="max-width:100%;max-height:600px;" src="/article/2026/nostr-vanity-miner/adreno-miner.mp4"></video>
+</details>
+
+デスクトップ向けに最適化したのでスマートフォンでの速度が出てないですが、それなりな速度ではないでしょうか
+
+## 公開鍵とVanity Address
+
+Nostrにおいて各ユーザは公開鍵で人を識別し、これをbech32という形式で符号化されたものがユーザのIDに相当します。適当に1個作るとこのような形です
+
+```txt
+npub1ud0dkkvpx7l673lw43y9j59zffjvh7z0v3kllvew3llsus4c760svutq67
+```
+
+公開鍵は`npub1`まで固定で後ろの`ud0dkkvpx7l673lw43y9...`が鍵本体とそのハッシュです。このフォーマットは[NIP-19](https://github.com/nostr-protocol/nips/blob/master/19.md)で定義されています。
+基本的に`npub1`の後ろ側はランダムで意味のある文字列ではないのですが、その中で意図的に特定の文字列を含んだ物はVanity Addressと呼びます。
+特定のパターンを持った公開鍵を狙って生成することは不可能なため、公開鍵の生成からパターンを持つかの検証を高速で行う必要があります。
+この探索の通称をVanity Mining、それを行うソフトウェアをVanity Minerと呼びます(と思っている)
+
+## 探索速度
+
+今回作った[vanity-mining-webgpu](https://github.com/tunamaguro/vanity-mining-webgpu)と既存実装の[rana](https://github.com/grunch/rana)と速度を比較します
+
+| 名前                 | ハード                   | 速度          |
+| -------------------- | ------------------------ | ------------- |
+| rana                 | i7-13700K                | 81M key/sec   |
+| vanity-mining-webgpu | i7-13700K (llvmpipe)     | 540M key/sec  |
+| vanity-mining-webgpu | UHD Graphics 770(vulkan) | 283M  key/sec |
+| vanity-mining-webgpu | RTX 4080(vulkan)         | 25G  key/sec  |
+
+既存実装に比べてCPU,GPUを使ったどの場合でも早くなっていそうです。とくにCPUの内蔵グラフィック(UHD Graphics 770)でも速度が出ているので、コアが少ないCPUであっても速度を出せるのではと思っています
+
+## 実装について
+
+WGSLの学習が目的だったため楕円曲線暗号の部分の初期バージョンは手動で実装を行いました。それ以外のCLIやWeb向けの実装はClaude Codeが主に実装しました。
+このときは素朴な実装だったため、RTX4080で6M key/sec程度だったと思います。その後プロファイリングしながら最適化を行い、25G key/secくらい出るようになりました。
+これくらいの速度だと`npubtunamagur0...`という10文字のプレフィックスを15時間程度で見つけられる計算です。
+
+最適化の過程では、Claude Codeが非常に役立ちました。最適化は「計測」「改善」「効果の測定」というサイクルを繰り返す形で進めましたが、計測周りはどうしても手間がかかります。
+今回は計測結果とコードを読んで思いついた改善案をひたすらClaude Codeが検証し、効果のあるものを選別してくれました。方法検討を自分が行い、寝て起きたら検証が終わっているという形で非常に良い体験だったと思います。
+途中からはClaude Codeに丸投げする形でも作業を続けてくれていたので、ハードにあった最適化というのがやりやすい時代になったのだと感じました
+
+## 感想
+
+シェーダー系の言語を触ったことがなかったのでどんなものかと思っていましたが、WGSLは想像以上に書きやすい言語でした。
+ただ、私のスキル不足や異なるGPUに対応する都合上100%の性能を引き出しきれなかったのを悔しく思っています。次書くことがあれば、なんとか工夫してもっと早くできるようにしたいです。
+
+<details>
+<summary>性能を引き出しきれていないことについての蛇足</summary>
+たとえば[nvidiaのPTXはi32 x i32 = i64の演算に対応している](https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#integer-arithmetic-instructions-mul)のですが[WGSLが32bit整数までしか存在しない](https://www.w3.org/TR/WGSL/#integer-types)ため、ソフトウェア的に実装しています。
+cudaだとこの辺まで詳しくプロファイルを取って最適化できるので、抽象化の辛さがあります。
+WebGPUに対応するハードを増やすために致し方ない感じはしますが、どうしても限界を求めたくなります
+<details>
+
+## 参考
+
+- https://zenn.dev/herumi/articles/sd202203-ecc-1
+- https://zenn.dev/herumi/articles/bitint-01-cpp
+- https://zenn.dev/herumi/articles/finite-field-01-add
+- https://zenn.dev/herumi/articles/projective-coordinate
