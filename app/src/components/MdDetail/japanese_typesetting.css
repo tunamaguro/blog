@@ -1,6 +1,7 @@
 .japanese-typesetting {
   line-break: strict;
   word-break: auto-phrase;
+  overflow-wrap: break-word;
   text-autospace: normal;
 }
 
