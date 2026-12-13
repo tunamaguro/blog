@@ -141,7 +141,8 @@ $$
 フェルマーの小定理を使うと $a^{-1}\equiv a^{m-2}\pmod m$ となります。
 
 [初期実装](https://github.com/tunamaguro/vanity-mining-webgpu/blob/c30860d82371742557fb678d9917a937fd112831/crates/vanity-core/src/shaders/field.wgsl#L123-L138)では256bitの符号なし整数を`u32`を8個並べた配列(U256)で表しており、`P_2`には $m-2$ が入っています。
-あとは掛ける値を`base`、計算結果を`r`として、P_2を下位から32bitずつ`pi`に取り出し、さらに1bitずつ`pj`に取り出します
+あとは掛ける値を`base`、計算結果を`r`として、P_2を下位から32bitずつ`pi`に取り出し、さらに1bitずつ`pj`に取り出します。
+この計算は[要するに$a$の2倍を繰り返し$a^{m-2}$へ高速に近づける操作](https://zenn.dev/herumi/articles/extension-field-of-f2-impl#%E5%A4%9A%E9%A0%85%E5%BC%8F%E3%81%AE%E4%B9%97%E7%AE%97)です
 
 ```wgsl
 // The inverse of a, as a^(p - 2) mod p (Fermat's little theorem). fe_inv(0) = 0.
