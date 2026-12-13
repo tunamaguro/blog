@@ -8,6 +8,8 @@ tags:
   - WebGPU
 ---
 
+この記事は [数値計算 Advent Calendar 2026](https://qiita.com/advent-calendar/2026/numerical_calculation) 16日目の記事です
+
 ## はじめに
 
 [Nostr](https://github.com/nostr-protocol/nostr)という分散型SNSのプロトコルをご存知でしょうか?
