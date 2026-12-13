@@ -1,0 +1,12 @@
+.japanese-typesetting {
+  line-break: strict;
+  word-break: auto-phrase;
+  text-autospace: normal;
+}
+
+/* 等幅で桁を揃えるコードや、字間を自前で組む KaTeX の数式には和文向けの調整を当てない */
+.japanese-typesetting :is(pre, code, kbd, samp, .katex) {
+  line-break: auto;
+  word-break: normal;
+  text-autospace: no-autospace;
+}
