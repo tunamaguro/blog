@@ -66,7 +66,7 @@ export const MdDetail: FC<MdDetailProps> = ({
           "p-8 rounded-3xl",
         )}
       >
-        <div className="prose max-w-none break-words prose-img:mx-auto prose-video:mx-auto [&:not(th)]:prose-headings:flex [&:not(th)]:prose-headings:items-center [&:not(th)]:prose-headings:gap-x-2">
+        <div className="prose max-w-none break-words prose-img:mx-auto prose-video:mx-auto prose-headings:[&:not(th)]:flex prose-headings:[&:not(th)]:items-center prose-headings:[&:not(th)]:gap-x-2">
           {children}
         </div>
       </div>
