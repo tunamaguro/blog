@@ -3,6 +3,9 @@ title: "WebGPUで動作するvanity minerを作った"
 createdAt: "2026-12-12"
 emoji: "⛏️"
 category: "tech"
+tags:
+  - Nostr
+  - WebGPU
 ---
 
 > 実装はAIが90%程度行いましたが、この記事は100%人間が書いています
