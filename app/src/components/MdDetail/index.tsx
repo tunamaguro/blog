@@ -1,6 +1,7 @@
 import "katex/dist/katex.min.css";
 import "./expressive_code.css";
 import "./anchor_link.css";
+import "./japanese_typesetting.css";
 import { clsx } from "clsx";
 import { sprinkles } from "@/styles/sprinkles.css";
 import type { FC } from "react";
@@ -30,7 +31,7 @@ export const MdDetail: FC<MdDetailProps> = ({
   metas = [],
 }) => {
   return (
-    <article>
+    <article className="japanese-typesetting">
       <div className="flex flex-col items-center gap-4 py-8" data-pagefind-body>
         <figure>
           <Twemoji
