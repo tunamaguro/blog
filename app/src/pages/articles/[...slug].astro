@@ -18,6 +18,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { z } from "astro/zod";
 import { MdDetail } from "@/components/MdDetail";
 import Giscus from "@/components/Giscus/index.astro";
+import { resolveArticleIcon } from "@/utils/articleIcon";
 
 const frontmatterSchema = z.object({
   excerpt: z.string(),
@@ -30,11 +31,11 @@ const {
   title,
   createdAt,
   updatedAt,
-  emoji,
   tags,
   description: maybeDescription,
 } = article.data;
 
+const icon = await resolveArticleIcon(article.data);
 const { Content, remarkPluginFrontmatter } = await render(article);
 const frontmatter = frontmatterSchema.parse(remarkPluginFrontmatter);
 
@@ -50,7 +51,7 @@ const ogpImageUrl = new URL(`/ogp/${slug}.png`, Astro.url);
   <div class="py-8">
     <MdDetail
       title={title}
-      emoji={emoji}
+      icon={icon}
       createdAt={createdAt}
       updatedAt={updatedAt}
       tags={tags}

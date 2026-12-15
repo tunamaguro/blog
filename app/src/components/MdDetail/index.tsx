@@ -6,12 +6,13 @@ import { clsx } from "clsx";
 import { sprinkles } from "@/styles/sprinkles.css";
 import type { FC } from "react";
 import { Tag } from "@/components/Tag";
-import { Twemoji } from "../Twemoji";
+import { ArticleIcon } from "@/components/ArticleIcon";
+import type { ResolvedArticleIcon } from "@/utils/articleIcon";
 import { ArticleInfo, type ArticleInfoProps } from "./ArticleInfo";
 
 type MdDetailProps = {
   title: string;
-  emoji?: string;
+  icon: ResolvedArticleIcon;
   createdAt: string;
   updatedAt?: string;
   slug?: string;
@@ -21,7 +22,7 @@ type MdDetailProps = {
 };
 
 export const MdDetail: FC<MdDetailProps> = ({
-  emoji,
+  icon,
   title,
   tags,
   children,
@@ -34,9 +35,9 @@ export const MdDetail: FC<MdDetailProps> = ({
     <article>
       <div className="flex flex-col items-center gap-4 py-8" data-pagefind-body>
         <figure>
-          <Twemoji
+          <ArticleIcon
             className="w-20 md:w-24"
-            emoji={emoji || "ℹ️"}
+            icon={icon}
             data-pagefind-meta="image[src], image_alt[alt]"
           />
         </figure>

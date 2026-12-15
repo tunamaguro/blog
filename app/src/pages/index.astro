@@ -4,19 +4,23 @@ import { Hero } from "@/components/Hero";
 import { PostList } from "@/components/PostList";
 import { PostListHeader } from "@/components/PostList/Header";
 import { getArticles, articleToPath } from "@/utils/getArticles";
+import { resolveArticleIcon } from "@/utils/articleIcon";
 import MaguroImage from "@/assets/maguro.png";
 import { Picture } from "astro:assets";
 
 const articles = await getArticles();
 
 const showNum = 10;
-const card_info = articles
-  .map((article) => ({
-    ...article.data,
-    slug: articleToPath(article),
-  }))
-  .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
-  .slice(0, showNum);
+const card_info = await Promise.all(
+  articles
+    .map((article) => ({
+      ...article.data,
+      slug: articleToPath(article),
+    }))
+    .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
+    .slice(0, showNum)
+    .map(async (card) => ({ ...card, icon: await resolveArticleIcon(card) })),
+);
 ---
 
 <BaseLayout>
