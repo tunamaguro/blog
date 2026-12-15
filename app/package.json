@@ -29,7 +29,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "reading-time": "^1.5.0",
-    "satori": "^0.64.3",
+    "satori": "^0.65.0",
     "satteri": "^0.11.7",
     "sharp": "^0.35.6",
     "twemoji-parser": "^14.0.0"
