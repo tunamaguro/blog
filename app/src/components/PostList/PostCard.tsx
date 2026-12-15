@@ -1,11 +1,12 @@
 import type { FC } from "react";
-import { Twemoji } from "@/components/Twemoji";
+import { ArticleIcon } from "@/components/ArticleIcon";
 import { Tag } from "@/components/Tag";
 import { clsx } from "clsx";
 import { sprinkles } from "@/styles/sprinkles.css";
+import type { ResolvedArticleIcon } from "@/utils/articleIcon";
 type PostCardProps = {
   title: string;
-  emoji?: string;
+  icon: ResolvedArticleIcon;
   createdAt: string;
   tags: string[];
   slug: string;
@@ -15,7 +16,7 @@ export const PostCard: FC<PostCardProps> = ({
   tags,
   createdAt,
   title,
-  emoji,
+  icon,
   slug,
 }) => {
   return (
@@ -26,7 +27,7 @@ export const PostCard: FC<PostCardProps> = ({
       )}
     >
       <figure className=" pt-4 mx-auto">
-        <Twemoji className="w-16 h-16 md:w-24 md:h-24" emoji={emoji || "😺"} />
+        <ArticleIcon className="w-16 h-16 md:w-24 md:h-24" icon={icon} />
       </figure>
       <div className="card-body">
         <ul className="flex gap-2 justify-start flex-wrap z-10">

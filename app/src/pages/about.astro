@@ -1,12 +1,17 @@
 ---
+import { getEntry, render } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { MdDetail } from "@/components/MdDetail";
 import Giscus from "@/components/Giscus/index.astro";
-import { articleSchema } from "@/content.config.ts";
-import * as post from "../content/article/about/index.md";
+import { resolveArticleIcon } from "@/utils/articleIcon";
 
-const { title, createdAt, updatedAt, emoji, slug, description, tags } =
-  articleSchema.parse(post.frontmatter);
+const post = await getEntry("article", "about");
+if (!post) {
+  throw Error("about article not found");
+}
+const { title, createdAt, updatedAt, slug, description, tags } = post.data;
+const icon = await resolveArticleIcon(post.data);
+const { Content } = await render(post);
 
 const ogpImageUrl = new URL(`/ogp/${slug}.png`, Astro.url);
 ---
@@ -19,14 +24,14 @@ const ogpImageUrl = new URL(`/ogp/${slug}.png`, Astro.url);
   <div class="py-8">
     <MdDetail
       title={title}
-      emoji={emoji}
+      icon={icon}
       createdAt={createdAt}
       updatedAt={updatedAt}
       tags={tags}
       slug={"about"}
       metas={[]}
     >
-      <post.Content />
+      <Content />
     </MdDetail>
     <Giscus />
   </div>

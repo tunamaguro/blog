@@ -3,6 +3,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { PostList } from "@/components/PostList";
 import { PostListHeader } from "@/components/PostList/Header";
 import { getArticles, articleToPath } from "@/utils/getArticles";
+import { resolveArticleIcon } from "@/utils/articleIcon";
 import { Pagination } from "@/components/Pagination";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import { PAGE_SIZE } from "@/constants/siteMeta";
@@ -17,10 +18,13 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { page } = Astro.props;
 
-const card_info = page.data.map((article) => ({
-  ...article.data,
-  slug: articleToPath(article),
-}));
+const card_info = await Promise.all(
+  page.data.map(async (article) => ({
+    ...article.data,
+    slug: articleToPath(article),
+    icon: await resolveArticleIcon(article.data),
+  })),
+);
 ---
 
 <BaseLayout>
