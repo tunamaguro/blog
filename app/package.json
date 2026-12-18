@@ -18,7 +18,7 @@
     "@pagefind/default-ui": "^1.6.0",
     "@tailwindcss/vite": "^4.3.5",
     "@vanilla-extract/css": "^1.21.3",
-    "astro": "^7.5.1",
+    "astro": "^7.5.2",
     "astro-expressive-code": "^0.44.4",
     "astro-robots-txt": "^1.0.0",
     "clsx": "^2.1.1",
@@ -29,7 +29,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "reading-time": "^1.5.0",
-    "satori": "^0.65.0",
+    "satori": "^0.66.1",
     "satteri": "^0.11.7",
     "sharp": "^0.35.6",
     "twemoji-parser": "^14.0.0"
